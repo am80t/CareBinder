@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CareBinder — Child Profile &amp; Caregiver Hand-Off Sheet</title>
+  <meta name="description" content="Private, browser-only caregiver quick-sheet builder for communication style, sensory triggers, calming strategies, allergies, and emergency contacts." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CareBinder" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f4f6fa; color: #0f172a; }
+    @media (max-width: 640px) { input, select, textarea { font-size: 16px !important; } }
+    @media print { .no-print { display: none !important; } body { background: #fff !important; } .print-break { break-inside: avoid; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-[#0f172a] text-white border-b border-slate-800 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="data:image/jpeg;base64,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eg/9FJv/APwVQ/8AxdH/AA770H/opN//AOCqH/4uvsyij28+5fsYdj4z/wCHfeg/9FJv/wDwVQ//ABdH/DvvQf8AopN//wCCqH/4uvsyij20+4exh2PjMf8ABPvQf+ik3/8A4Kof/i6X/h35oP8A0Um//wDBVD/8XX2XRR7efcXsYdj4z/4d+aD/ANFJv/8AwVQ//F0v/DvzQP8AopN//wCCqH/4uvsuij28+4exh2PjT/h35oP/AEUm/wD/AAVQ/wDxdC/8E/dDRsp8TNRX/d0uIf8As9fZdFHt59x+xh2PmPwD+xN8PfCfim31zxDrOoeKXtZBLBaXUSQ228HILouTJg4OCdvHINfTYGBS0VEpuWrKjFR0QUUUVJQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAd6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9k=" alt="CareBinder Logo" class="w-11 h-11 rounded-xl object-cover bg-white p-0.5 shrink-0" />
+        <div>
+          <div class="flex items-center gap-2"><h1 class="font-extrabold text-lg sm:text-xl">CareBinder</h1><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/20 text-teal-300 border border-teal-500/30">Special Needs</span></div>
+          <p class="text-xs text-slate-300">All-in-One Child Profile &amp; 1-Page Caregiver Hand-Off Sheet</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="loadDemo()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs cursor-pointer"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Demo</button>
+        <button type="button" onclick="exportJSON()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs cursor-pointer"><i data-lucide="download" class="w-3.5 h-3.5"></i> Save File</button>
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs cursor-pointer"><i data-lucide="upload" class="w-3.5 h-3.5"></i> Load File<input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden" /></label>
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs cursor-pointer"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF</button>
+        <button type="button" onclick="openResetModal()" class="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-slate-300 border border-slate-700 text-xs cursor-pointer" title="Reset"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-amber-50 border-b border-amber-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-start gap-2.5">
+      <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+      <p class="text-xs text-amber-950"><strong>Informational Caregiver Guide — Not Medical Advice:</strong> CareBinder organizes your family’s care preferences for sitters, aides, and teachers. Always follow your pediatrician’s written emergency/medication action plan for medical care. Everything stays locally in your browser.</p>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Editor Form -->
+    <section class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4 no-print">
+      <h2 class="font-bold text-base text-slate-900 flex items-center gap-2"><i data-lucide="edit-3" class="w-4 h-4 text-teal-600"></i> Edit Child &amp; Caregiver Profile</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Child Name &amp; Pronouns</label><input id="f-name" type="text" oninput="updateField('name', this.value)" placeholder="e.g., Leo M. (he/him)" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600" /></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Age / Date of Birth</label><input id="f-age" type="text" oninput="updateField('age', this.value)" placeholder="e.g., 6 yrs (DOB 04/12/2020)" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600" /></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Primary Parent / Guardian &amp; Phone</label><input id="f-parent1" type="text" oninput="updateField('parent1', this.value)" placeholder="e.g., Sarah M. • (412) 555-0142" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600" /></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Backup Contact &amp; Phone</label><input id="f-parent2" type="text" oninput="updateField('parent2', this.value)" placeholder="e.g., David M. • (412) 555-0198" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600" /></div>
+      </div>
+      <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">How My Child Communicates</label><textarea id="f-comm" rows="2" oninput="updateField('comm', this.value)" placeholder="e.g., Uses 3-word phrases + AAC tablet; understands simple 1-step directions." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600"></textarea></div>
+      <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Sensory Triggers &amp; Early Signs of Overwhelm</label><textarea id="f-triggers" rows="2" oninput="updateField('triggers', this.value)" placeholder="e.g., Loud hand dryers, sudden transitions; covers ears or paces." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600"></textarea></div>
+      <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">What Helps Calm &amp; Comfort</label><textarea id="f-calming" rows="2" oninput="updateField('calming', this.value)" placeholder="e.g., 2-minute visual timer before transitions, noise-reducing headphones, quiet corner." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600"></textarea></div>
+      <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Allergies, Dietary &amp; Safety Notes</label><textarea id="f-safety" rows="2" oninput="updateField('safety', this.value)" placeholder="e.g., Peanut allergy (EpiPen in backpack); elopement risk near open doors." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600"></textarea></div>
+      <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Daily Routines, Favorites &amp; Motivators</label><textarea id="f-routines" rows="2" oninput="updateField('routines', this.value)" placeholder="e.g., Loves trains &amp; dinosaurs; snack at 3:15 PM; bedtime story at 7:45 PM." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600"></textarea></div>
+    </section>
+
+    <!-- Live Printable 1-Page Caregiver Quick-Sheet -->
+    <section class="lg:col-span-6 bg-white rounded-2xl border-2 border-slate-900 shadow-sm p-5 sm:p-6 space-y-4 print-break" id="sheet-preview"></section>
+  </main>
+
+  <footer class="bg-slate-200/80 border-t border-slate-300/80 py-4 px-4 sm:px-6 text-xs text-slate-600">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-2">
+      <p><strong class="text-slate-800">Privacy &amp; Disclaimer:</strong> Not medical advice. All profile details stay locally in your browser.</p>
+      <span class="text-[11px] text-slate-500 font-medium">CareBinder</span>
+    </div>
+  </footer>
+
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+      <h3 class="font-bold text-base text-slate-900">Clear CareBinder Profile?</h3>
+      <p class="text-xs text-slate-600 mt-1.5">This clears all saved fields in this browser.</p>
+      <div class="flex justify-end gap-2 mt-4">
+        <button type="button" onclick="closeResetModal()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold cursor-pointer">Cancel</button>
+        <button type="button" onclick="confirmReset()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold cursor-pointer">Reset</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg no-print"></div>
+
+  <script>
+    const STORAGE_KEY = 'carebinder_v1';
+    let state = { name: '', age: '', parent1: '', parent2: '', comm: '', triggers: '', calming: '', safety: '', routines: '' };
+    function loadState() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) state = { ...state, ...JSON.parse(r) }; } catch (e) {} }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2400); }
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function updateField(k, v) { state[k] = v; saveState(); renderPreview(); }
+    function syncInputs() {
+      ['name','age','parent1','parent2','comm','triggers','calming','safety','routines'].forEach(k => {
+        document.getElementById('f-' + k).value = state[k] || '';
+      });
+    }
+    function renderPreview() {
+      const box = (title, val, cls) => `
+        <div class="p-3 rounded-xl border ${cls}">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">${title}</div>
+          <p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line">${val ? esc(val) : '<span class="text-slate-400 italic">Not entered yet</span>'}</p>
+        </div>`;
+      document.getElementById('sheet-preview').innerHTML = `
+        <div class="flex items-start justify-between border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700">Caregiver Quick-Sheet</span>
+            <h3 class="font-extrabold text-xl text-slate-900">${state.name ? esc(state.name) : 'Child Profile Sheet'}</h3>
+            <p class="text-xs text-slate-600">${state.age ? esc(state.age) : 'Age / DOB'}</p>
+          </div>
+          <div class="text-right text-xs text-slate-700">
+            <div><strong>Primary:</strong> ${state.parent1 ? esc(state.parent1) : '—'}</div>
+            <div><strong>Backup:</strong> ${state.parent2 ? esc(state.parent2) : '—'}</div>
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          ${box('Allergies, Dietary & Safety (Read First)', state.safety, 'border-rose-200 bg-rose-50/40')}
+          ${box('How I Communicate', state.comm, 'border-slate-200 bg-slate-50/50')}
+          ${box('Sensory Triggers & Early Signs', state.triggers, 'border-amber-200 bg-amber-50/40')}
+          ${box('What Helps Calm & Comfort Me', state.calming, 'border-teal-200 bg-teal-50/40')}
+          ${box('Daily Routines & Favorites', state.routines, 'border-slate-200 bg-slate-50/50')}
+        </div>`;
+      lucide.createIcons();
+    }
+    function loadDemo() {
+      state = {
+        name: 'Leo M. (he/him)',
+        age: '6 yrs (DOB 04/12/2020)',
+        parent1: 'Sarah M. • (412) 555-0142',
+        parent2: 'David M. • (412) 555-0198',
+        comm: 'Speaks in 3–4 word phrases and uses an AAC tablet for full sentences. Responds best to calm, 1-step directions.',
+        triggers: 'Loud restroom hand dryers, crowded hallways, and sudden activity changes. Early sign: covers ears or repeats a phrase.',
+        calming: 'Give a 2-minute visual timer warning before transitions, offer noise-reducing headphones, and allow 5 minutes in a quiet corner.',
+        safety: 'Peanut & tree-nut allergy (EpiPen Jr. in front pocket of blue backpack). Needs adult line-of-sight near parking lots.',
+        routines: 'Loves trains, Lego bricks, and counting games. Afternoon snack at 3:15 PM; prefers water in green straw cup.'
+      };
+      saveState(); syncInputs(); renderPreview(); showToast('Loaded sample CareBinder profile');
+    }
+    function exportJSON() {
+      const b = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'carebinder_profile.json'; a.click(); URL.revokeObjectURL(a.href);
+      showToast('Saved CareBinder JSON backup');
+    }
+    function importJSON(evt) {
+      const f = evt.target.files && evt.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { state = { ...state, ...JSON.parse(r.result) }; saveState(); syncInputs(); renderPreview(); showToast('Restored CareBinder profile'); } catch (e) { showToast('Invalid JSON file'); } };
+      r.readAsText(f); evt.target.value = '';
+    }
+    function openResetModal() { const m = document.getElementById('reset-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeResetModal() { const m = document.getElementById('reset-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function confirmReset() { state = { name:'', age:'', parent1:'', parent2:'', comm:'', triggers:'', calming:'', safety:'', routines:'' }; saveState(); closeResetModal(); syncInputs(); renderPreview(); showToast('Cleared CareBinder profile'); }
+    loadState(); syncInputs(); renderPreview();
+  </script>
+</body>
+</html>
